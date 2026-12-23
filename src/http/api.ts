@@ -1,0 +1,6 @@
+import type { loginCredentials } from "../types";
+import { api } from "./client";
+
+// Auth service
+export const login = (credentials: loginCredentials) =>
+  api.post("/auth/login", credentials);

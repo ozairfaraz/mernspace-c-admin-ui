@@ -1,8 +1,35 @@
-import { Button, Card, Checkbox, Flex, Form, Input, Layout, Space } from "antd";
+import {
+  Alert,
+  Button,
+  Card,
+  Checkbox,
+  Flex,
+  Form,
+  Input,
+  Layout,
+  Space,
+} from "antd";
 import { LockFilled, LockOutlined, UserOutlined } from "@ant-design/icons";
 import Logo from "../../components/icons/Logo";
+import { useMutation } from "@tanstack/react-query";
+import { type loginCredentials } from "../../types";
+import { login } from "../../http/api";
+
+const loginUser = async (userData: loginCredentials) => {
+  // TODO:server call logic
+  const { data } = await login(userData);
+  return data;
+};
 
 const LoginPage = () => {
+  const { mutate, isPending, isError, error } = useMutation({
+    mutationKey: ["login"],
+    mutationFn: loginUser,
+    onSuccess: () => {
+      console.log("Login successfull");
+    },
+  });
+
   return (
     <>
       {/* <h1>Sign in</h1> */}
@@ -42,7 +69,20 @@ const LoginPage = () => {
               </Space>
             }
           >
-            <Form initialValues={{ remember: true }}>
+            <Form
+              initialValues={{ remember: true }}
+              onFinish={(values) => {
+                mutate({ email: values.username, password: values.password });
+                console.log(values);
+              }}
+            >
+              {isError && (
+                <Alert
+                  type="error"
+                  title={error.message}
+                  style={{ marginBottom: 24 }}
+                />
+              )}
               <Form.Item
                 name="username"
                 rules={[
@@ -85,6 +125,7 @@ const LoginPage = () => {
                   type="primary"
                   htmlType="submit"
                   style={{ width: "100%" }}
+                  loading={isPending}
                 >
                   Log in
                 </Button>

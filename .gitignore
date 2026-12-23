@@ -10,6 +10,8 @@ lerna-debug.log*
 # Vitest reports and artifacts
 .vitest/
 
+.env
+
 node_modules
 dist
 dist-ssr
