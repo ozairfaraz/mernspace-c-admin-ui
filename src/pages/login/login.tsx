@@ -11,9 +11,9 @@ import {
 } from "antd";
 import { LockFilled, LockOutlined, UserOutlined } from "@ant-design/icons";
 import Logo from "../../components/icons/Logo";
-import { useMutation } from "@tanstack/react-query";
+import { useMutation, useQuery } from "@tanstack/react-query";
 import { type loginCredentials } from "../../types";
-import { login } from "../../http/api";
+import { login, self } from "../../http/api";
 
 const loginUser = async (userData: loginCredentials) => {
   // TODO:server call logic
@@ -21,11 +21,26 @@ const loginUser = async (userData: loginCredentials) => {
   return data;
 };
 
+const getSelf = async () => {
+  const { data } = await self();
+  return data;
+};
+
 const LoginPage = () => {
+  const { refetch } = useQuery({
+    queryKey: ["self"],
+    queryFn: getSelf,
+    enabled: false,
+  });
+
   const { mutate, isPending, isError, error } = useMutation({
     mutationKey: ["login"],
     mutationFn: loginUser,
-    onSuccess: () => {
+    onSuccess: async () => {
+      // get self
+      const { data: selfData } = await refetch();
+      console.log("userData:", selfData);
+      // store in the state
       console.log("Login successfull");
     },
   });
