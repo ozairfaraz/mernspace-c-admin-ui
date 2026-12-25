@@ -13,8 +13,9 @@ import { LockFilled, LockOutlined, UserOutlined } from "@ant-design/icons";
 import Logo from "../../components/icons/Logo";
 import { useMutation, useQuery } from "@tanstack/react-query";
 import { type loginCredentials } from "../../types";
-import { login, self } from "../../http/api";
+import { login, self, logout } from "../../http/api";
 import { useAuthStore } from "../../store";
+import { usePermission } from "../../hooks/usePermission";
 
 const loginUser = async (userData: loginCredentials) => {
   // TODO:server call logic
@@ -28,7 +29,9 @@ const getSelf = async () => {
 };
 
 const LoginPage = () => {
-  const { setUser } = useAuthStore();
+  const { setUser, logout: logoutFromStore } = useAuthStore();
+  const { isAllowed } = usePermission();
+
   const { refetch } = useQuery({
     queryKey: ["self"],
     queryFn: getSelf,
@@ -40,6 +43,12 @@ const LoginPage = () => {
     mutationFn: loginUser,
     onSuccess: async () => {
       const { data: selfData } = await refetch();
+      // logout or redirect to client ui
+      if (!isAllowed(selfData)) {
+        await logout();
+        logoutFromStore();
+        return;
+      }
       setUser(selfData);
       console.log("userData:", selfData);
     },
