@@ -110,9 +110,11 @@ const Dashboard = () => {
                 variant={"filled"}
                 style={{
                   alignSelf: "center",
+                  padding: "4px",
+                  fontSize: "16px",
                 }}
               >
-                Global
+                {user.role === "admin" ? "Admin" : user.tenant?.name}
               </Tag>
               <Space size={"medium"}>
                 <Badge dot={true}>
