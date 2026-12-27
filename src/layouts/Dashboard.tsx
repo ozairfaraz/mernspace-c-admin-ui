@@ -1,8 +1,18 @@
 import { Navigate, NavLink, Outlet } from "react-router-dom";
 import { useAuthStore } from "../store";
-import Icon from "@ant-design/icons";
+import Icon, { BellFilled } from "@ant-design/icons";
 import type { MenuProps } from "antd";
-import { Layout, Menu, theme } from "antd";
+import {
+  Avatar,
+  Badge,
+  Dropdown,
+  Flex,
+  Layout,
+  Menu,
+  Space,
+  Tag,
+  theme,
+} from "antd";
 
 import { useState } from "react";
 import Logo from "../components/icons/Logo";
@@ -11,6 +21,8 @@ import GiftIcon from "../components/icons/GiftIcon";
 import BasketIcon from "../components/icons/BasketIcon";
 import { foodIcon } from "../components/icons/FoodIcon";
 import UserIcon from "../components/icons/UserIcon";
+import { useMutation } from "@tanstack/react-query";
+import { logout } from "../http/api";
 
 const { Header, Content, Footer, Sider } = Layout;
 
@@ -44,15 +56,26 @@ const items: MenuItem[] = [
   },
 ];
 const Dashboard = () => {
+  const { logout: logoutFromStore } = useAuthStore();
+
+  const { mutate: logoutMutate } = useMutation({
+    mutationKey: ["logout"],
+    mutationFn: logout,
+    onSuccess: async () => {
+      logoutFromStore();
+      return;
+    },
+  });
+
   const { user } = useAuthStore();
 
   const [collapsed, setCollapsed] = useState(false);
 
-  if (user === null) return <Navigate to="/auth/login" replace={true} />;
-
   const {
     token: { colorBgContainer },
   } = theme.useToken();
+
+  if (user === null) return <Navigate to="/auth/login" replace={true} />;
 
   return (
     <div>
@@ -74,12 +97,55 @@ const Dashboard = () => {
           />
         </Sider>
         <Layout>
-          <Header style={{ padding: 0, background: colorBgContainer }} />
+          <Header
+            style={{
+              paddingLeft: "16px",
+              paddingRight: "16px",
+              background: colorBgContainer,
+            }}
+          >
+            <Flex gap="middle" align="start" justify="space-between">
+              <Tag
+                color="#f50"
+                variant={"filled"}
+                style={{
+                  alignSelf: "center",
+                }}
+              >
+                Global
+              </Tag>
+              <Space size={"medium"}>
+                <Badge dot={true}>
+                  <BellFilled />
+                </Badge>
+                <Dropdown
+                  menu={{
+                    items: [
+                      {
+                        key: "logout",
+                        label: "Logout",
+                        onClick: () => logoutMutate(),
+                      },
+                    ],
+                  }}
+                  placement="bottomRight"
+                  arrow
+                >
+                  <Avatar
+                    style={{ backgroundColor: "#fde3cf", color: "#f56a00" }}
+                  >
+                    U
+                  </Avatar>
+                </Dropdown>
+              </Space>
+            </Flex>
+          </Header>
           <Content style={{ margin: "0 16px" }}>
             <Outlet />
           </Content>
-          <Footer style={{ textAlign: "center" }}>MernSpace pizza shop </Footer>{" "}
-          a
+          <Footer style={{ textAlign: "center" }}>
+            MernSpace pizza shop{" "}
+          </Footer>{" "}
         </Layout>
       </Layout>
     </div>
