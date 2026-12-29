@@ -1,31 +1,50 @@
 import { Button, Card, Col, Input, Row, Select } from "antd";
 import { PlusOutlined } from "@ant-design/icons";
-import { Option } from "antd/es/mentions";
 
-const UsersFilter = () => {
+type userFilterProp = {
+  onFilterChange: (filterName: string, filterValude: string) => void;
+};
+
+const UsersFilter = ({ onFilterChange }: userFilterProp) => {
   return (
     <Card>
       <Row justify="space-between">
         <Col span={16}>
           <Row gutter={20}>
             <Col span={8}>
-              <Input.Search placeholder="Search" />
+              <Input.Search
+                allowClear={true}
+                placeholder="Search"
+                onChange={(e) => {
+                  onFilterChange("searchFilter", e.target.value);
+                }}
+              />
             </Col>
             <Col span={8}>
               <Select
                 style={{ width: "100%" }}
                 allowClear={true}
                 placeholder="Select role"
+                onChange={(roleFilterValue) => {
+                  onFilterChange("roleFilter", roleFilterValue);
+                }}
               >
-                <Option value="admin">Admin</Option>
-                <Option value="manager">Manager</Option>
-                <Option value="customer">Customer</Option>
+                <Select.Option value="admin">Admin</Select.Option>
+                <Select.Option value="manager">Manager</Select.Option>
+                <Select.Option value="customer">Customer</Select.Option>
               </Select>
             </Col>
             <Col span={8}>
-              <Select style={{ width: "100%" }} placeholder="Status">
-                <Option value="ban">Ban</Option>
-                <Option value="active">Active</Option>
+              <Select
+                style={{ width: "100%" }}
+                allowClear={true}
+                placeholder="Status"
+                onChange={(statusFilterValue) => {
+                  onFilterChange("statusFilter", statusFilterValue);
+                }}
+              >
+                <Select.Option value="ban">Ban</Select.Option>
+                <Select.Option value="active">Active</Select.Option>
               </Select>
             </Col>
           </Row>
