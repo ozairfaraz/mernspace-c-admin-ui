@@ -110,7 +110,7 @@ const Dashboard = () => {
                 variant={"filled"}
                 style={{
                   alignSelf: "center",
-                  padding: "4px",
+                  padding: "4px 8px",
                   fontSize: "16px",
                 }}
               >
@@ -142,7 +142,7 @@ const Dashboard = () => {
               </Space>
             </Flex>
           </Header>
-          <Content style={{ margin: "0 16px" }}>
+          <Content style={{ margin: "24px" }}>
             <Outlet />
           </Content>
           <Footer style={{ textAlign: "center" }}>
