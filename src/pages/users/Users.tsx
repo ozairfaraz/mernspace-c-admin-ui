@@ -61,8 +61,8 @@ const Users = () => {
 
         <Drawer
           title="Create user"
-          width={720}
-          destroyOnClose={true}
+          size={720}
+          destroyOnHidden={true}
           open={drawerOpen}
           onClose={() => {
             setDrawerOpen(false);

@@ -34,7 +34,7 @@ const Tenants = () => {
     error,
   } = useQuery({
     queryKey: ["tenants"],
-    queryFn: () => {
+    queryFn: async () => {
       return getTenants().then((res) => res.data);
     },
   });
@@ -50,7 +50,10 @@ const Tenants = () => {
       <Space orientation="vertical" size="large" style={{ width: "100%" }}>
         <Breadcrumb
           separator={<RightOutlined />}
-          items={[{ title: <Link to="/">Dashboard</Link> }, { title: "Tenants" }]}
+          items={[
+            { title: <Link to="/">Dashboard</Link> },
+            { title: "Tenants" },
+          ]}
         />
         {isLoading && <div>Loading...</div>}
         {isError && <div>{error.message}</div>}
@@ -73,8 +76,8 @@ const Tenants = () => {
 
         <Drawer
           title="Create restaurant"
-          width={720}
-          destroyOnClose={true}
+          size={720}
+          destroyOnHidden={true}
           open={drawerOpen}
           onClose={() => {
             setDrawerOpen(false);
