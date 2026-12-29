@@ -2,7 +2,7 @@ import {
   Button,
   Card,
   Col,
-  List,
+  Listy,
   Row,
   Skeleton,
   Space,
@@ -86,12 +86,12 @@ function HomePage() {
         <Col span={12}>
           <Row gutter={[16, 16]}>
             <Col span={12}>
-              <Card bordered={false}>
+              <Card variant="borderless">
                 <Statistic title="Total orders" value={52} />
               </Card>
             </Col>
             <Col span={12}>
-              <Card bordered={false}>
+              <Card variant="borderless">
                 <Statistic
                   title="Total sale"
                   value={70000}
@@ -103,31 +103,36 @@ function HomePage() {
             <Col span={24}>
               <Card
                 title={<CardTitle title="Sales" PrefixIcon={BarChartIcon} />}
-                bordered={false}
+                variant="borderless"
               ></Card>
             </Col>
           </Row>
         </Col>
         <Col span={12}>
           <Card
-            bordered={false}
+            variant="borderless"
             title={<CardTitle title="Recent orders" PrefixIcon={BasketIcon} />}
           >
-            <List
+            <Listy
               className="demo-loadmore-list"
-              loading={false}
-              itemLayout="horizontal"
-              loadMore={true}
-              dataSource={list}
-              renderItem={(item) => (
-                <List.Item>
+              items={list}
+              rowKey={(_item, index) => index}
+              itemRender={(item) => (
+                <div
+                  style={{
+                    display: "flex",
+                    alignItems: "center",
+                    padding: "12px 0",
+                    gap: 16,
+                  }}
+                >
                   <Skeleton avatar title={false} loading={item.loading} active>
-                    <List.Item.Meta
-                      title={
-                        <a href="https://ant.design">{item.OrderSummary}</a>
-                      }
-                      description={item.address}
-                    />
+                    <div style={{ flex: 1, minWidth: 0 }}>
+                      <div>{item.OrderSummary}</div>
+                      <Typography.Text type="secondary">
+                        {item.address}
+                      </Typography.Text>
+                    </div>
                     <Row style={{ flex: 1 }} justify="space-between">
                       <Col>
                         <Text strong>₹{item.amount}</Text>
@@ -137,7 +142,7 @@ function HomePage() {
                       </Col>
                     </Row>
                   </Skeleton>
-                </List.Item>
+                </div>
               )}
             />
             <div style={{ marginTop: 20 }}>
