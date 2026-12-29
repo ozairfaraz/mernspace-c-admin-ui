@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { getUsers } from "../../http/api";
 import type { User } from "../../types";
 import { useAuthStore } from "../../store";
+import UserFilter from "./UserFilter";
 
 const columns: TableProps<User>["columns"] = [
   { title: "ID", dataIndex: "id", key: "id" },
@@ -40,6 +41,7 @@ const Users = () => {
         />
         {isLoading && <div>Loading...</div>}
         {error && <div>{error.message}</div>}
+        <UserFilter />
         <Table columns={columns} dataSource={users} rowKey="id" />
       </Space>
     </>
