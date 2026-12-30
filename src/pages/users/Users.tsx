@@ -1,4 +1,4 @@
-import { Breadcrumb, Button, Drawer, Space, Table } from "antd";
+import { Breadcrumb, Button, Drawer, Form, Space, Table, theme } from "antd";
 import type { TableProps } from "antd";
 import { PlusOutlined, RightOutlined } from "@ant-design/icons";
 import { Link, Navigate } from "react-router-dom";
@@ -7,6 +7,7 @@ import { getUsers } from "../../http/api";
 import type { User } from "../../types";
 import { useAuthStore } from "../../store";
 import UserFilter from "./UserFilter";
+import UserForm from "./forms/UserForm";
 import React from "react";
 
 const columns: TableProps<User>["columns"] = [
@@ -21,6 +22,10 @@ const columns: TableProps<User>["columns"] = [
 ];
 
 const Users = () => {
+  const {
+    token: { colorBgLayout },
+  } = theme.useToken();
+
   const [drawerOpen, setDrawerOpen] = React.useState(false);
   const {
     data: users,
@@ -62,6 +67,7 @@ const Users = () => {
         <Drawer
           title="Create user"
           size={720}
+          styles={{ body: { backgroundColor: colorBgLayout } }}
           destroyOnHidden={true}
           open={drawerOpen}
           onClose={() => {
@@ -74,8 +80,9 @@ const Users = () => {
             </Space>
           }
         >
-          <p>Some contents...</p>
-          <p>Some contents...</p>
+          <Form layout="vertical">
+            <UserForm />
+          </Form>
         </Drawer>
       </Space>
     </>
